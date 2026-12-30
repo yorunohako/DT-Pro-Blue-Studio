@@ -1,0 +1,483 @@
+/*
+    This file is part of darktable,
+    copyright (c) 2019 Aurélien Pierre
+
+    darktable is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    darktable is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with darktable.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+@import url("darktable.css");
+
+/* This has been tested with GTK 3.24 on Gnome */
+
+/* hide selection frame in culling */
+@define-color culling_selected_border_color transparent;
+
+.dt_plugin_ui,
+.dt_bauhaus,
+.dt_bauhaus_popup,
+combobox,
+combobox *,
+togglebutton,
+togglebutton *,
+notebook,
+notebook *,
+notebook tab,
+notebook tab *,
+table,
+table *,
+row,
+row *,
+frame,
+frame *,
+alignment,
+entry,
+entry *,
+dialog,
+dialog *,
+colorswatch,
+colorswatch *,
+stack,
+stack *,
+scrollbar,
+scrollbar *,
+eventbox,
+eventbox *,
+scale,
+scale *,
+button,
+button *,
+treeview,
+treeview *,
+menu,
+menu *,
+separator,
+eventbox,
+eventbox *,
+box,
+box * {
+    font-family:
+        "Roboto Light",
+        "Roboto",
+        /* best case scenario */ "Segoe UI",
+        /* Windows 10 default */ "SF Pro Display Light",
+        "SF Pro Display",
+        /* Mac OS X default */ "Ubuntu Light",
+        "Ubuntu",
+        "IPAPGothic",
+        /* Ubuntu default */ "Cantarell",
+        /* Gnome default */ "Arial Unicode MS",
+        /* Unicode glyphs */ sans-serif; /* default default */
+}
+
+.dt_section_label:not(#blending-box),
+#blending-box .dt_section_label label,
+#blending-box .dt_section_label .dt_bauhaus {
+    font-family:
+        "Roboto Medium", "Roboto", "Segoe UI Semibold", "Segoe UI",
+        "SF Pro Display Medium", "SF Pro Display", "Ubuntu Medium", "Ubuntu",
+        "IPAPGothic", "Cantarell", "Arial Unicode MS", sans-serif;
+}
+
+#iop-panel-label,
+#lib-panel-label {
+    font-family:
+        "Roboto Condensed", "Roboto", "Segoe UI Condensed", "Segoe UI",
+        "SF Pro Display", "SF Pro Display", "Ubuntu Condensed", "Ubuntu",
+        "IPAPGothic", "Cantarell", "Arial Unicode MS", sans-serif;
+}
+
+.active_menu_item *, /* needed for some Pango issues not rendering synthetic bold for all OS */
+notebook tabs,
+tooltip label,
+#blending-tabs,
+#modules-tabs {
+    font-family:
+        "Roboto", "Segoe UI", "SF Pro Text", "Ubuntu", "IPAPGothic",
+        "Cantarell", "Arial Unicode MS", sans-serif;
+}
+
+/* Darktable Theme - darktable.info */
+@define-color theme_color @selected_bg_color;
+@define-color button_bg #262626;
+@define-color button_hover_bg #00326d;
+@define-color bg_color #1a1a1a;
+@define-color plugin_bg_color #272727;
+@define-color field_bg #1f1f1f;
+@define-color collapsible_bg_color #1f1f1f;
+@define-color plugin_label_color #808080;
+@define-color field_selected_bg #272727;
+@define-color fg_color #8c8c8c;
+@define-color scroll_bar_bg #1a1a1a;
+@define-color scroll_bar_inactive #272727;
+@define-color scroll_bar_active #00326d;
+@define-color bauhaus_bg #2b2b2b;
+@define-color bauhaus_fill #00326d;
+@define-color border_color #1a1a1a;
+@define-color darkroom_bg_color #272727;
+@define-color field_active_bg #1a1a1a;
+@define-color lighttable_bg_color #222222;
+@define-color thumbnail_selected_bg_color #2a2a2a;
+@define-color thumbnail_hover_bg_color #313131;
+@define-color thumbnail_bg_color #1f1f1f;
+@define-color thumbnail_star_bg_color #1c1c1c;
+@define-color thumbnail_star_hover_color #00326d;
+@define-color thumbnail_font_color #565656;
+/* ==========================================================================
+   THUMBNAIL OVERLAYS (LIGHTTABLE)
+   ========================================================================== */
+.dt_overlays_hover_extended #thumb-main:hover #thumb-bottom,
+.dt_overlays_mixed #thumb-main:hover #thumb-bottom,
+.dt_overlays_hover #thumb-main:hover #thumb-bottom {
+    background-image: none;
+    background-color: #757575;
+}
+
+/* ==========================================================================
+   LAYOUT SIDEBARS (LEFT & RIGHT)
+   ========================================================================== */
+#left {
+    padding: 0 8px 0 0;
+}
+
+#left > :not(scrolledwindow) {
+    padding-left: 4px;
+}
+
+#right {
+    padding: 0 0 0 4px;
+}
+
+#right > :not(scrolledwindow) {
+    padding-right: 0px;
+}
+
+/* ==========================================================================
+   MODULE PANELS & PLUGIN STYLING
+   ========================================================================== */
+#plugins_vbox_left > box:not(#basics-box-labels) {
+    background-color: @plugin_bg_color;
+    border-radius: 6px;
+}
+
+#basics-module-hbox,
+#plugins_vbox_left > box:not(#basics-box-labels) {
+    margin: 1px;
+    padding: 0px;
+}
+
+#basics-box-labels widget,
+#basics-module-hbox {
+    background-color: @plugin_bg_color;
+}
+
+#basics-box-labels widget {
+    border: none;
+}
+
+#basics-module-hbox,
+#plugins_vbox_left frame.dt_plugin_ui {
+    border-radius: 0 0 4px 4px;
+}
+
+#basics-module-hbox {
+    padding: 0px;
+}
+
+#basics-box-labels #basics-header-box {
+    padding: 6px 4px 6px 10px;
+}
+
+#basics-module-hbox + widget {
+    border-radius: 6px 6px 0 0;
+}
+
+#plugins_vbox_left #module-header,
+#left > box:nth-child(3) #module-header,
+#right > box:nth-child(3) #module-header {
+    border: none;
+}
+
+/* ==========================================================================
+   TABS & BUTTONS IN MODULES
+   ========================================================================== */
+.dt_plugin_ui #blending-tabs .dt_module_btn,
+#modules-tabs .dt_module_btn {
+    padding: 2px;
+    margin: 6px 2px 2px 2px;
+    border-radius: 8px;
+}
+
+.dt_plugin_ui #blending-tabs {
+    border-radius: 0 0 6px 6px;
+}
+
+#left > box:first-child,
+#modules-tabs {
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   MISCELLANEOUS ELEMENTS
+   ========================================================================== */
+.font {
+    margin: 2px 0;
+}
+
+.dt_plugin_ui #blending-tabs {
+    background-color: shade (@plugin_bg_color, 1.3);
+}
+
+.dt_section_label {
+    border: none;
+    background-color: shade (@plugin_bg_color, 0.9);
+    border-radius: 4px;
+    margin: 2px 0px;
+}
+
+#module-filtering #collect-rule-widget:last-child {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+#module-header {
+    min-height: 2px;
+}
+
+/* ==========================================================================
+   MODULE HEADER BUTTONS (ACTIVATION/STATE)
+   ========================================================================== */
+
+/* Normaler Zustand */
+#module-header .dt_module_btn {
+    background-color: shade(@plugin_bg_color, 0.96);
+}
+
+/* Hover-Zustand (neu hinzugefügt) */
+#module-header .dt_module_btn:hover {
+    color: shade(@plugin_label_color, 1.5); /* Etwas heller für Hover */
+    background-color: shade(@plugin_bg_color, 0.9); /* Leichter Kontrast */
+}
+
+#module-header .dt_module_btn:checked {
+    color: shade(@button_hover_bg, 2); /* Noch heller für besseren Kontrast */
+    background-color: shade(@plugin_bg_color, 1);
+}
+
+/* Hover auf aktiviertem Button (neu hinzugefügt) */
+#module-header .dt_module_btn:checked:hover {
+    color: shade(@button_hover_bg, 3); /* Noch heller für besseren Kontrast */
+    background-color: shade(@plugin_bg_color, 0.9); /* Subtile Änderung */
+}
+/* Nachbar-Buttons im aktivierten Zustand */
+#module-header .dt_module_btn:checked ~ .dt_module_btn {
+    color: shade(@plugin_label_color, 1.1);
+    background-color: shade(@plugin_bg_color, 1.15);
+    opacity: 0.9;
+}
+/* Nachbar-Buttons im aktivierten Zustand */
+#module-header .dt_module_btn ~ .dt_module_btn {
+    color: shade(@plugin_label_color, 1.1);
+    background-color: shade(@plugin_bg_color, 1.15);
+    opacity: 0.4;
+}
+
+/* ==========================================================================
+   MODULNAME (LABEL) ÜBER DEN BUTTON-STATUS STEUERN
+   ========================================================================== */
+
+/* 1. Standardzustand (Inaktiv) */
+#iop-panel-label {
+    color: shade(@plugin_label_color, 0.9); /* Dunkler/Grauer wenn aus */
+}
+
+#module-header .dt_module_btn:checked ~ * #iop-panel-label {
+    color: shade(@plugin_label_color, 1.3); /* Dunkler/Grauer wenn aus */
+}
+
+/* Studio Blue 2 • DT Pro Blue by darktable.info, GPL-3.0-or-later.
+   Windows / darktable 5.8.0 · 2026-12-30. The central viewing surround is neutral. */
+@define-color bg_color #191b1e;
+@define-color fg_color #cdd2d9;
+@define-color plugin_bg_color #23262a;
+@define-color collapsible_bg_color #1e2024;
+@define-color plugin_label_color #c8cdd4;
+@define-color section_label #d7dce4;
+@define-color text_color #111214;
+@define-color disabled_fg_color #848b94;
+@define-color button_bg #30343a;
+@define-color button_fg #d4d9e0;
+@define-color button_border #43474d;
+@define-color button_hover_bg #3c5068;
+@define-color button_hover_fg #f7faff;
+@define-color selected_bg_color #335679;
+@define-color field_bg #15171a;
+@define-color field_fg #e1e6ed;
+@define-color field_active_bg #202328;
+@define-color field_selected_bg #324a64;
+@define-color field_hover_bg #394450;
+@define-color placeholder_text_color #929ca8;
+@define-color bauhaus_bg #15171a;
+@define-color bauhaus_fill #729fce;
+@define-color bauhaus_fg #d3d9e0;
+@define-color bauhaus_fg_hover #ffffff;
+@define-color bauhaus_fg_selected #ebf5ff;
+@define-color bauhaus_indicator_border #1b1c1f;
+@define-color scroll_bar_bg #191b1e;
+@define-color scroll_bar_inactive #383b40;
+@define-color scroll_bar_active #6f95ba;
+@define-color border_color #101114;
+@define-color darkroom_bg_color #242424;
+@define-color lighttable_bg_color #222222;
+@define-color filmstrip_bg_color #141518;
+@define-color thumbnail_bg_color #26282b;
+@define-color thumbnail_font_color #c7cdd5;
+@define-color thumbnail_selected_bg_color #4c5e73;
+@define-color thumbnail_hover_bg_color #38424e;
+@define-color thumbnail_star_hover_color #93c9fc;
+@define-color thumbnail_fg_color #f3f6fa;
+@define-color culling_selected_border_color #8ebdec;
+@define-color studio_focus #91c5fc;
+@define-color studio_hover #2c3746;
+@define-color studio_dim #9fa8b5;
+@define-color studio_active #263b54;
+@define-color studio_panel #202327;
+@define-color studio_trim #141619;
+@define-color studio_line #33373c;
+#main_window #left, #main_window #right, #main_window #left *, #main_window #right *,
+#footer-toolbar *, #top-hinter *, #header-toolbar * {font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;}
+
+/* The original About event box and native view switcher remain interactive. */
+#main_window #top-hinter {
+  background-color:#141619; border-bottom:1px solid #08090b; padding:0 0.45em;min-height:2.8em;
+  background-image:url("StudioBlue/brand.svg"); background-repeat:no-repeat;
+  background-size:14.12em 1.66em;background-position:0.75em center;
+}
+#top-hinter > box:first-child {margin:-1.0em 0; opacity:0; min-width:14.68em;}
+#top-hinter > box:nth-child(2) label {font-size:0.84em; color:#98a1ad;}
+#top-hinter #view-label, #top-hinter #view-dropdown {font-size:0.99em; font-weight:normal; color:#acb5c1; border-radius:0; padding:0.48em 0.78em;}
+#top-hinter #view-label:selected{background-image:none; color:#e9f3ff;background-color:#1d2836;box-shadow:inset 0 -2px #84bfff; }
+#top-hinter #view-label:hover {color:#fff;background-color:#242b34;}
+#top-hinter #view-dropdown button {padding:0;}
+#top-hinter > box:last-child box > label#view-label {padding:0; margin:0; color:#333941;}
+#footer-toolbar,#header-toolbar {background-color:#1b1d20;padding:0.16em 0.4em; border-top:1px solid #111215;}
+#footer-toolbar #image-info {font-size:0.84em; color:#c4cbd3;}
+#footer-toolbar .dt_module_btn {min-width:1.42em;min-height:1.42em; color:#b5bcc8; border:1px solid transparent;border-radius:3px;}
+#footer-toolbar .dt_module_btn:hover,#header-toolbar .dt_module_btn:hover {background-color:@studio_hover;color:#fff;}
+#footer-toolbar .dt_module_btn:checked,#header-toolbar .dt_module_btn:checked {background-color:@studio_active;color:@studio_focus;}
+#bottom {background-color:#141518; border-top:1px solid #0d0f12;padding:0.22em 0;}
+#thumbtable-filmstrip #thumb-back {border:1px solid transparent;border-radius:3px;}
+#thumbtable-filmstrip #thumb-main:active #thumb-back, #thumbtable-filemanager #thumb-main:selected #thumb-back {border-color:@studio_focus;box-shadow:inset 0 -2px @studio_focus;background-color:#35475e;}
+#thumbtable-filmstrip #thumb-main:hover #thumb-back {border-color:#a4cbff;}
+#thumbtable-filmstrip #thumb-main:active #thumb-cursor {color:@studio_focus;}
+
+/* Neutral side panels with one level for headings, one for controls. */
+#left {padding:0 0.30em 0 0; border-right:1px solid #111215;}
+#right {padding:0 0 0 0.30em; border-left:1px solid #111215;}
+#left button, #right button {border-radius:3px;}
+#left scrollbar slider, #right scrollbar slider {min-width:0.26em;border-radius:6px;}
+#plugins_vbox_left > box:not(#basics-box-labels) {margin:0 0 1px;padding:0;border-radius:0;}
+#left #module-header,#right #module-header,#plugins_vbox_left #module-header {
+ padding:0.24em 0.38em; background-color:@studio_panel; border-radius:0;
+ border:0; border-bottom:1px solid #15171a;
+}
+#left #lib-panel-label,#right #iop-panel-label,#right #lib-panel-label {
+ font-size:0.96em;font-weight:normal;padding:0 0.1em 0.08em 0.46em;color:#cbd0d7;
+}
+#left #module-header:hover,#right #module-header:hover {background-color:#292e34;}
+#left .dt_module_expanded #module-header,#right #iop-expander.dt_module_expanded #module-header {background-color:#282c31;}
+#left .dt_module_expanded #lib-panel-label,#right #iop-expander.dt_module_expanded #iop-panel-label {color:#ebedf2; font-weight:600;}
+#right #iop-expander.dt_module_focus #module-header,
+#right #iop-expander.dt_module_active.dt_module_focus #module-header {background-color:#2b394b;box-shadow:inset 3px 0 @studio_focus;}
+#left #module-header .dt_module_btn,#right #module-header .dt_module_btn,
+#module-header .dt_module_btn ~ .dt_module_btn, #module-header .dt_module_btn:checked ~ .dt_module_btn {
+  background-color:transparent;color:@studio_dim;opacity:0.82;font-size:0.91em;
+}
+#left #module-header .dt_module_btn:checked,#right #module-header .dt_module_btn:checked {color:@studio_focus;opacity:1;}
+#left #module-header .dt_module_btn:hover,#right #module-header .dt_module_btn:hover {opacity:1;background-color:#455569;color:#fff;}
+#right #module-header .dt_module_btn:checked ~ * #iop-panel-label {color:#e8edf3;}
+#right #modules-tabs {background-color:#191c20; margin:0.16em 0 0.20em; padding:0.04em;}
+#right #modules-tabs .dt_module_btn {margin:0.05em 0.05em; padding:0.19em 0.11em; min-height:1.72em; border-radius:3px; color:#a6afbb;}
+#right #modules-tabs .dt_module_btn:checked {background-color:@studio_active; color:#cde8ff; box-shadow:inset 0 -2px #86bcf2;}
+#right #modules-tabs .dt_module_btn:hover {background-color:@studio_hover;color:#fff;}
+#right entry.search {border-radius:4px; border:1px solid #363b43; color:#d8dfe7; background-color:#16181b; font-size:0.88em; padding:0.29em 0.48em;margin:0.02em 0.10em 0.35em;}
+#right entry.search:focus {border-color:#6a9cd5;}
+#right #basics-box-labels #basics-header-box, #right #basics-header-box-first {
+ padding:0.30em 0.45em;background-color:#2b2e34;border-radius:4px 4px 0 0; border:0; border-bottom:1px solid #171a1e;
+}
+#right #basics-box-labels #basics-header-box .dt_section_label {padding:0;margin:0;background:none; font-weight:600;font-size:0.93em;color:#dfe4eb;}
+#right #basics-box-labels #basics-header-box .dt_module_btn {opacity:0.80; color:#a6b3c0; margin:0 1px; background-color:transparent; border:0;}
+#right #basics-box-labels #basics-header-box .dt_module_btn:checked {opacity:1;color:@studio_focus;}
+#right #basics-box-labels #basics-header-box .dt_module_btn:hover {opacity:1;color:white; background-color:#445164;}
+#right #basics-module-hbox {margin:0 0 0.36em; border-radius:0 0 4px 4px;}
+#right #basics-module-hbox > box {padding:0.33em 0.70em 0.50em;}
+#right #basics-box-labels widget {border:none;}
+#right #basics-widget {margin:0.10em 0;}
+#right #bauhaus-slider,#right #bauhaus-combobox {font-size:0.935em;}
+#right notebook tab label {font-size:0.94em;padding:0.34em 0.10em;color:#abb6c4;}
+#right notebook tab:checked label {color:#e2effd;border-bottom:2px solid @studio_focus;}
+#right .dt_section_label {color:#d7dfe9;font-size:0.94em;background-color:#1e2125; border-radius:2px; margin:0.30em 0 0.18em;}
+
+/* Icon and caption are one native button. */
+#studio-blue-palette {background-color:#1e2125; padding:0.22em 0.20em 0.28em;}
+#studio-blue-palette button {
+ background-color:#272b30; background-repeat:no-repeat; background-size:1.36em 1.36em; background-position:center 0.44em;
+ color:#cbd2dc; font-size:0.96em; padding:1.94em 0.03em 0.26em; margin:0.09em; border:1px solid transparent; border-radius:4px; box-shadow:none;
+}
+#studio-blue-palette button label {font-weight:normal; font-size:0.935em; min-width:3.38em; margin:0; padding:0;}
+#studio-blue-palette button:focus {border-color:#536d8a;color:#deeeff; background-color:#26374a;}
+#studio-blue-palette button:hover {background-color:#324154; border-color:#496480; color:#fff;}
+#studio-blue-palette button:active {background-color:#375a82; border-color:#6d98cb; color:#fff;}
+#studio-row-scopes {margin:0.50em 0.1em 0.28em; background-color:#161a1f; border:1px solid #343941;border-radius:4px;padding:0.1em;}
+#studio-row-scopes button{padding:0.28em 0.04em; font-size:0.88em; background-color:transparent; color:#adcef2; border-radius:3px; margin:0;}
+#studio-row-scopes button label{min-width:0;}
+#studio-row-compare {background-color:transparent; padding-top:0.02em;}
+#studio-row-compare button {padding:0.32em 0.13em 0.32em 1.46em; background-size:1.15em 1.15em; background-position:0.36em center; font-size:0.87em; color:#bdc7d3;}
+#studio-row-compare button label{min-width:2.1em;}
+#studio-blue-palette #studio-basic {background-image:url("StudioBlue/basic.svg");}
+#studio-blue-palette #studio-wb {background-image:url("StudioBlue/wb.svg");}
+#studio-blue-palette #studio-tone {background-image:url("StudioBlue/tone.svg");}
+#studio-blue-palette #studio-curve {background-image:url("StudioBlue/curve.svg");}
+#studio-blue-palette #studio-mix {background-image:url("StudioBlue/mix.svg");}
+#studio-blue-palette #studio-master {background-image:url("StudioBlue/master.svg");}
+#studio-blue-palette #studio-grade {background-image:url("StudioBlue/grade.svg");}
+#studio-blue-palette #studio-lut {background-image:url("StudioBlue/lut.svg");}
+#studio-blue-palette #studio-crop {background-image:url("StudioBlue/crop.svg");}
+#studio-blue-palette #studio-retouch {background-image:url("StudioBlue/retouch.svg");}
+#studio-blue-palette #studio-denoise {background-image:url("StudioBlue/denoise.svg");}
+#studio-blue-palette #studio-lens {background-image:url("StudioBlue/lens.svg");}
+#studio-blue-palette #studio-snap {background-image:url("StudioBlue/snap.svg");}
+#studio-blue-palette #studio-compare {background-image:url("StudioBlue/compare.svg");}
+#studio-blue-palette #studio-side {background-image:url("StudioBlue/side.svg");}
+
+#main_window #studio-blue-palette button label {font-size:0.92em; min-width:3.38em;}
+#main_window #studio-row-scopes button label {min-width:0;}
+#main_window #studio-row-compare button label {min-width:2em;}
+#main_window #left #lib-panel-label, #main_window #right #lib-panel-label, #main_window #right #iop-panel-label {font-size:0.965em;}
+#main_window #right #basics-box-labels #basics-header-box, #main_window #right #basics-header-box-first {padding:0.24em 0.46em;}
+#main_window #right #basics-box-labels #basics-header-box .dt_section_label {font-size:0.935em;}
+#main_window #right .dt_plugin_ui #bauhaus-slider,#main_window #right .dt_plugin_ui #bauhaus-combobox {font-size:0.935em; margin:0.19em 0;}
+#main_window #right #basics-widget {margin:0;}
+#main_window #right #basics-module-hbox > box {padding:0.16em 0.68em 0.36em;}
+#main_window #left #module-header,#main_window #right #module-header {padding:0.25em 0.36em;}
+#main_window #left #module-header .dt_module_btn,#main_window #right #module-header .dt_module_btn {padding:0.08em; margin:0.04em; font-size:0.92em; }
+
+#main_window #right .dt_plugin_ui #bauhaus-slider {padding:0; margin:0.15em 0;}
+#main_window #left #studio-blue-palette #studio-row-scopes button label {color:#b0cbe8;}
+#main_window #left #studio-blue-palette #studio-row-scopes button:hover label {color:#f8fbff;}
+#main_window #left #studio-row-compare button {background-color:#232931;border:1px solid #313946;}
+#main_window #left #studio-row-compare button:focus {border-color:#567599;color:#deeeff;background-color:#26374a;}
+#main_window #left #studio-row-compare button:hover {background-color:#324154; border-color:#496480; color:#fff;}
+#main_window #left #studio-row-compare button:active {background-color:#375a82; border-color:#6d98cb;}
+#main_window #left #studio-row-compare button label {min-width:3.10em;}
+#main_window #left #studio-row-compare button {padding-left:1.58em; padding-right:0.15em;}

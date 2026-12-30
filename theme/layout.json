@@ -1,0 +1,49 @@
+{
+  "theme": "Studio-Blue",
+  "preset": "Studio Blue",
+  "layout": "1|0ꬹ1|||exposure/exposure|exposure/black level correction|temperature/temperature|temperature/tint|colorbalancergb/contrast|colorbalancergb/global vibrance|colorbalancergb/global saturationꬹ基本调整|basic||exposure|temperature|channelmixerrgb|highlights|toneequal|sigmoid|contrastntexture|hazeremovalꬹ影调与曲线|tone||toneequal|rgbcurve|rgblevels|filmicrgb|agx|sigmoid|basecurve|tonecurve|levels|shadhi|contrastntexture|bilatꬹ颜色混合|color||colorequal|satcurvergb|colorzones|colorharmonizer|channelmixerrgb|colorchecker|primaries|colorcontrastꬹ色彩分级|grading||colorbalancergb|primaries|lut3d|spektrafilm|colorize|colormapping|monochrome|splittoning|colorcorrection|velviaꬹ细节与校正|correct||crop|ashift|lens|flip|retouch|liquify|diffuse|denoiseprofile|rawdenoise|hotpixels|cacorrect|cacorrectrgb|sharpen|atrous|nlmeans|bilateralꬹ效果与输出|effect||vignette|grain|borders|watermark|overlay|enlargecanvas|graduatednd|soften|lowlight|blurs|censorize|bloom|lowpass|highpass|ditherꬹ全部模块|technical||agx|ashift|atrous|basecurve|bilat|bilateral|bloom|blurs|borders|cacorrect|cacorrectrgb|censorize|channelmixerrgb|colisa|colorbalancergb|colorchecker|colorcontrast|colorcorrection|colorequal|colorharmonizer|colorin|colorize|colormapping|colorout|colorreconstruct|colorzones|contrastntexture|crop|demosaic|demosaicscale|denoiseprofile|diffuse|dither|enlargecanvas|exposure|filmicrgb|finalscale|flip|gamma|graduatednd|grain|hazeremoval|highlights|highpass|hotpixels|lens|levels|liquify|lowlight|lowpass|lut3d|monochrome|negadoctor|nlmeans|overexposed|overlay|primaries|profile|rasterfile|rawdenoise|rawoverexposed|rawprepare|retouch|rgbcurve|rgblevels|rotatepixels|satcurvergb|scalepixels|shadhi|sharpen|sigmoid|soften|spektrafilm|splittoning|temperature|tonecurve|toneequal|velvia|vignette|watermark",
+  "rc": {
+    "bauhaus/marker_shape": "circle",
+    "darkroom/ui/0/bottom_size": "107",
+    "darkroom/ui/0/left_size": "322",
+    "darkroom/ui/0/panels_collapse_controls": "FALSE",
+    "darkroom/ui/0/right_size": "410",
+    "darkroom/ui/0/toolbar_top_visible": "FALSE",
+    "darkroom/ui/scroll_to_module": "TRUE",
+    "darkroom/ui/single_module": "TRUE",
+    "darkroom/ui/single_module_group_only": "TRUE",
+    "lighttable/ui/1/panels_collapse_controls": "FALSE",
+    "plugins/darkroom/groups": "9999",
+    "plugins/darkroom/histogram/graphheight": "170",
+    "plugins/darkroom/histogram/mode": "split",
+    "plugins/darkroom/histogram/panel_position": "right",
+    "plugins/darkroom/modulegroups/last_preset": "Studio Blue",
+    "plugins/darkroom/modulegroups_basics_sections_labels": "true",
+    "plugins/darkroom/modulegroups_preset": "Studio Blue",
+    "plugins/darkroom/navigation/graphheight": "164",
+    "plugins/darkroom/studio_blue/expanded": "TRUE",
+    "plugins/darkroom/temperature/colored_sliders": "effect emulation"
+  },
+  "common": {
+    "ui_last/theme": "Studio-Blue",
+    "font_size": "9.5",
+    "use_system_font": "false",
+    "themes/condensed": "false"
+  },
+  "shortcuts": [
+    "F6=lib/modulegroups/quick access panel",
+    "F7=iop/rgbcurve",
+    "F8=iop/colorequal",
+    "F9=iop/colorbalancergb",
+    "F10=lib/modulegroups/active modules",
+    "F12=views/darkroom/search modules",
+    "1;shift=views/darkroom/histogram/modes/histogram;on",
+    "2;shift=views/darkroom/histogram/modes/waveform;on",
+    "3;shift=views/darkroom/histogram/modes/RGB parade;on",
+    "4;shift=views/darkroom/histogram/modes/vectorscope;on",
+    "5;shift=views/darkroom/histogram/modes/split;on",
+    "backslash;shift=lib/snapshots/take snapshot",
+    "backslash=lib/snapshots/toggle last snapshot",
+    "y=lib/snapshots/side-by-side"
+  ]
+}
